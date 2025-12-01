@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Enciclopedia musical — Ocarina of Time & Majora's Mask</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilosss.css">
+<style>
+    /* esto es java script */
+:root{
+    --accent: purple;
+    --glass: rgba(0,0,0,0.45);
+    --panel: rgba(0,0,0,0.55);
+    --text: #f3f3f3;
+    --muted: #d8d8d8;
+    --card-bg: rgba(255,255,255,0.03);
+    --radius: 12px;
+    --maxw: 1100px; 
+}
+
+html,body{height:100%; margin:0; font-family:'Poppins',system-ui,Arial; background:#000; color:var(--text);}
+body {
+    
+    background:
+    linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)),
+    url('imagenes/mirador.jpg') center/cover no-repeat fixed;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+
+nav {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index: 10;
+}
+nav ul {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+nav ul li {
+    position: relative;
+}
+nav a {
+    display: block;
+    padding: 14px 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+nav a:hover {
+    color: var(--accent);
+}
+
+nav ul li ul {
+    position: absolute;
+    top: 100%; left: 0;
+    background: rgba(0,0,0,0.85);
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    min-width: 200px;
+    text-shadow: purple;
+}
+nav ul li:hover ul {
+    display: flex;
+}
+nav ul li ul li a {
+    padding: 10px 14px;
+}
+
+#bg-canvas{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+.wrap{ position:relative; z-index:2; min-height:100vh; display:flex; justify-content:center; align-items:flex-start; padding:100px 20px 80px; }
+.container{ width:100%; max-width:var(--maxw); }
+
+header.site-header{
+    text-align:center; margin-bottom:20px; padding:36px; background: rgba(0,0,0,0.38);
+    border-radius:14px; backdrop-filter: blur(5px); border:1px solid rgba(255,255,255,0.04);
+}
+header h1{ font-family:'Cinzel Decorative',serif; font-size:2.4rem; color:var(--accent); margin:0 0 6px; text-shadow:0 0 12px rgba(255,215,0,0.08); }
+header p{ margin:0; color:var(--muted); }
+
+.controls{ display:flex; gap:12px; align-items:center; justify-content:center; margin:18px 0 28px; flex-wrap:wrap; }
+.hint{ color:var(--muted); font-size:0.95rem; }
+
+.groups{ display:flex; gap:18px; align-items:flex-start; }
+@media (max-width:980px){ .groups{ flex-direction:column; } }
+
+.group{ flex:1; min-width:300px; background:var(--panel); border-radius:14px; padding:16px; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+.group h2{ font-family:'Cinzel Decorative',serif; color:var(--accent); margin:0 0 10px; font-size:1.2rem; }
+.group .subtitle{ color:var(--muted); margin-bottom:10px; }
+
+.library{ display:flex; flex-direction:column; gap:10px; max-height:60vh; overflow:auto; padding-right:6px; }
+.song-card{ background:var(--card-bg); border-radius:12px; padding:12px; display:flex; gap:12px; align-items:flex-start; border:1px solid rgba(255,255,255,0.03); }
+.song-title{ font-weight:700; color:var(--text); font-size:1.02rem; }
+.song-meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.song-right{ margin-left:auto; text-align:right; color:var(--muted); font-size:0.9rem; }
+.song-fact{ margin-top:8px; color:var(--muted); font-size:0.95rem; }
+
+.pill{ display:inline-block; padding:6px 9px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--muted); font-size:0.85rem; margin-right:6px; }
+.song-details { margin-top:8px; color:var(--muted); font-size:0.95rem; line-height:1.45; }
+.search { width:100%; max-width:420px; padding:10px 12px; border-radius:10px; border:0; background:rgba(255,255,255,0.03); color:var(--text); outline:none; }
+.library::-webkit-scrollbar{ width:8px; }
+.library::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.06); border-radius:6px; }
+.note { margin-top:12px; color:var(--muted); font-size:0.9rem; text-align:center; }
+
+/*esto es HTML */
+</style>
+</head>
+<body>
+    <audio controls autoplay loop hidden>
+        <source src="125 Astral Observatory.mp3" type="audio/mpeg">
+
+    </audio>
+<canvas id="bg-canvas"></canvas>
+
+
+<nav>
+<ul>
+    
+    <li>
+    <a href="#">Zelda ▼</a>
+    <ul>
+        <li><a href="the legend of zelda.html">Ocarina of Time</a></li>
+        <li><a href="the legend of zelda majora.html">Majora's Mask</a></li>
+        <li><a href="jefes.html">Jefes</a></li>
+    </ul>
+    </li>
+</ul>
+</nav>
+
+<div class="wrap">
+<div class="container">
+    <header class="site-header">
+    <h1>Enciclopedia Musical — Ocarina of Time & Majora's Mask</h1>
+    <p>Títulos, Datos Curiosos y la Función de Cada Pista Dentro del Juego.</p>
+    </header>
+
+    <div class="controls" style="justify-content:flex-end;">
+    <input id="q" class="search" placeholder="Buscar título, palabra clave o función (ej. 'Clock', 'Healing')" />
+    <div class="hint">Tip: escribe la cancion que buscas :D</div>
+    </div>
+
+    
+    <div class="groups">
+    <!-- Ocarina of Time -->
+    <section class="group" id="oot">
+        <h2>Ocarina of Time</h2>
+        <div class="subtitle">Pistas seleccionadas y su función</div>
+
+        <div class="library" id="oot-list">
+        <div class="song-card" data-title="Zelda's Lullaby" data-tags="lullaby,princesa,tema">
+            <div>
+            <div class="song-title">Zelda's Lullaby</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Melodía recurrente en la saga; identifica la conexión con la familia real.</div>
+                <div class="song-fact"><strong>Función:</strong> Activa objetos y representa respeto a la realeza.</div>
+            </div>
+            </div>
+            <div class="song-right">Tema central</div>
+        </div>
+
+        <div class="song-card" data-title="Song of Time" data-tags="time,ocarina,puzzle">
+            <div>
+            <div class="song-title">Song of Time</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Sus cuatro notas son una de las melodías más reconocibles de la saga.</div>
+                <div class="song-fact"><strong>Función:</strong> Permite manipular el tiempo en puntos clave (guardar piedras, mover bloques temporales y viajar entre eras).</div>
+        </div>
+            </div>
+            <div class="song-right">Control del tiempo</div>
+        </div>
+
+        <div class="song-card" data-title="Song of Storms" data-tags="storm,ocarina,drama">
+            <div>
+            <div class="song-title">Song of Storms</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> En OOT tiene una aparición curiosa ligada a un personaje que viaja en el tiempo (pequeño loop narrativo entre juego y quest).</div>
+                <div class="song-fact"><strong>Función:</strong> Usada para cambiar el clima en ciertos lugares y desbloquear eventos.</div>
+            </div>
+            </div>
+            <div class="song-right">Cambio climático / eventos</div>
+        </div>
+
+        <div class="song-card" data-title="Saria's Song" data-tags="saria,friends,ocarina">
+            <div>
+            <div class="song-title">Saria's Song</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Asociada al personaje Saria; su melodía sirve como una «llamada» entre amigos.</div>
+                <div class="song-fact"><strong>Función:</strong> Usada para comunicarse con personajes y resolver puzzles relacionados con el Bosque Kokiri.</div>
+            </div>
+            </div>
+            <div class="song-right">Comunicaciones / puzzles</div>
+        </div>
+
+        <div class="song-card" data-title="Epona's Song" data-tags="epona,horse,ocarina">
+            <div>
+            <div class="song-title">Epona's Song</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Aprenderla permite llamar a la yegua Epona desde casi cualquier lugar del mundo.</div>
+                <div class="song-fact"><strong>Función:</strong> Invocar a Epona para viajar rápidamente por Hyrule.</div>
+            </div>
+            </div>
+            <div class="song-right">Transporte rápido</div>
+        </div>
+
+        <div class="song-card" data-title="Gerudo Valley" data-tags="gerudo,desert,music">
+            <div>
+            <div class="song-title">Gerudo Valley</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Su ritmo y arreglos evocan elementos de música regional; es muy popular en covers.</div>
+                <div class="song-fact"><strong>Función:</strong> Ambientación que define la identidad del Valle Gerudo y acompaña misiones en esa región.</div>
+            </div>
+            </div>
+            <div class="song-right">Ambientación regional</div>
+        </div>
+
+        <div class="song-card" data-title="Lost Woods (Saria's Theme)" data-tags="lost woods,forest,ocarina">
+            <div>
+            <div class="song-title">Lost Woods (Saria's Theme)</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Melodía pegajosa que se repite en variaciones en la saga.</div>
+                <div class="song-fact"><strong>Función:</strong> Señala rutas seguras y acompaña puzzles y encuentros en el Bosque Perdido.</div>
+            </div>
+            </div>
+            <div class="song-right">Señalización / puzzles</div>
+        </div>
+
+        <div class="song-card" data-title="Kakariko Village Theme" data-tags="kakariko,village,ambient">
+            <div>
+            <div class="song-title">Kakariko Village Theme</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Cada aldea en Zelda suele tener su propio motivo musical para dar carácter al lugar.</div>
+                <div class="song-fact"><strong>Función:</strong> Ambientación y sensación de hogar en Kakariko; acompaña quests locales.</div>
+            </div>
+            </div>
+            <div class="song-right">Ambientación / NPCs</div>
+        </div>
+
+        <div class="song-card" data-title="Temple of Time" data-tags="temple,time,theme">
+            <div>
+            <div class="song-title">Temple of Time</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> El templo y su música funcionan como eje narrativo entre eras (niño/adulto).</div>
+                <div class="song-fact"><strong>Función:</strong> Subraya escenas clave en el templo y momentos de inflexión narrativa.</div>
+            </div>
+            </div>
+            <div class="song-right">Narrativa / momentos clave</div>
+        </div>
+
+        <div class="song-card" data-title="Sun's Song" data-tags="sun,night,day">
+            <div>
+            <div class="song-title">Sun's Song</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Además de cambiar el día/noche, tiene la utilidad única de detener a ciertos enemigos.</div>
+                <div class="song-fact"><strong>Función:</strong> Cambia entre día y noche; paraliza a ReDeads y Bongo Bongo en ciertos contextos.</div>
+            </div>
+            </div>
+            <div class="song-right">Control día/noche</div>
+        </div>
+
+        <div class="song-card" data-title="Prelude of Light" data-tags="prelude,light,ocarina">
+            <div>
+            <div class="song-title">Prelude of Light</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Melodía elegante que sugiere esperanza y resolución.</div>
+                <div class="song-fact"><strong>Función:</strong> Utilizada para teletransportarse a ciertos lugares y como tema sagrado.</div>
+            </div>
+            </div>
+            <div class="song-right">Teletransporte / tema</div>
+        </div>
+
+        </div>
+    </section>
+
+    
+    <section class="group" id="majora">
+        <h2>Majora's Mask</h2>
+        <div class="subtitle">Pistas seleccionadas y su función</div>
+
+        <div class="library" id="majora-list">
+
+        <div class="song-card" data-title="Song of Healing" data-tags="healing,ocarina,mask">
+            <div>
+            <div class="song-title">Song of Healing</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Emocional y breve; se asocia con la resolución de traumas en personajes del juego.</div>
+                <div class="song-fact"><strong>Función:</strong> Sana heridas emocionales y transforma/crea máscaras al usarse con personajes afectados.</div>
+            </div>
+            </div>
+            <div class="song-right">Transformación / misiones</div>
+        </div>
+
+        <div class="song-card" data-title="Clock Town Theme" data-tags="clock,ambient,cycle">
+            <div>
+            <div class="song-title">Clock Town Theme</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Tiene variaciones según el momento del ciclo de 3 días; la música cambia para indicar hora/urgencia.</div>
+                <div class="song-fact"><strong>Función:</strong> Indicador temporal y ambientación de la ciudad central; refuerza sensación del ciclo.</div>
+            </div>
+            </div>
+            <div class="song-right">Ambientación / ciclo</div>
+        </div>
+
+        <div class="song-card" data-title="Song of Double Time" data-tags="double,time,ocarina">
+            <div>
+            <div class="song-title">Song of Double Time</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Versión práctica del Song of Time para avanzar horas con precisión.</div>
+                <div class="song-fact"><strong>Función:</strong> Avanza el tiempo hasta la próxima franja horaria del día.</div>
+            </div>
+            </div>
+            <div class="song-right">Gestión del tiempo</div>
+        </div>
+
+        <div class="song-card" data-title="Inverted Song of Time" data-tags="inverted,time,slow">
+            <div>
+            <div class="song-title">Inverted Song of Time</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Ralentiza el paso del tiempo para facilitar tareas largas en el ciclo de 3 días.</div>
+                <div class="song-fact"><strong>Función:</strong> Reduce la velocidad del reloj, ideal para completar misiones delicadas.</div>
+            </div>
+            </div>
+            <div class="song-right">Ralentizar tiempo</div>
+        </div>
+
+        <div class="song-card" data-title="Song of Soaring" data-tags="soaring,teleport,owl">
+            <div>
+            <div class="song-title">Song of Soaring</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Asociada a las estatuas búho y a viajes rápidos por Termina.</div>
+                <div class="song-fact"><strong>Función:</strong> Teletransporta entre estatuas del búho para desplazamientos sencillos.</div>
+            </div>
+            </div>
+            <div class="song-right">Teletransporte</div>
+        </div>
+
+        <div class="song-card" data-title="Elegy of Emptiness" data-tags="elegy,statues,ikana">
+            <div>
+            <div class="song-title">Elegy of Emptiness</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Melodía sombría que enfatiza temas de pérdida y vacío presentes en el juego.</div>
+                <div class="song-fact"><strong>Función:</strong> Crea estatuas de Link y sus formas para resolver puzzles.</div>
+            </div>
+            </div>
+            <div class="song-right">Puzzles / estatuas</div>
+        </div>
+
+        <div class="song-card" data-title="Oath to Order" data-tags="oath,giants,final">
+            <div>
+            <div class="song-title">Oath to Order</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Fue compuesta para invocar a los cuatro gigantes protectores de Termina.</div>
+                <div class="song-fact"><strong>Función:</strong> Usada en la etapa final para pedir ayuda a los Gigantes y detener la caída de la luna.</div>
+            </div>
+            </div>
+            <div class="song-right">Clímax / invocación</div>
+        </div>
+
+        <div class="song-card" data-title="Great Bay Theme" data-tags="great bay,water,ambient">
+            <div>
+            <div class="song-title">Great Bay Theme</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Acompaña la sensación de vastedad y peligro del océano en Great Bay.</div>
+                <div class="song-fact"><strong>Función:</strong> Ambientación costera y apoyo en eventos de la región.</div>
+            </div>
+            </div>
+            <div class="song-right">Ambientación costera</div>
+        </div>
+
+        <div class="song-card" data-title="Stone Tower Temple" data-tags="stone tower,temple,trials">
+            <div>
+            <div class="song-title">Stone Tower Temple</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Uno de los temas más inquietantes del juego, acompaña una mazmorra con puzzles de rotación y gravedad.</div>
+                <div class="song-fact"><strong>Función:</strong> Acompaña la mazmorra homónima y sus retos, marcando tensión y desafío.</div>
+            </div>
+            </div>
+            <div class="song-right">Mazmorra / tensión</div>
+        </div>
+
+        <div class="song-card" data-title="Ikana Canyon / Graveyard" data-tags="ikana,graveyard,ambient">
+            <div>
+            <div class="song-title">Ikana Canyon / Graveyard</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Las pistas de Ikana son muy reconocidas por su atmósfera lúgubre y su uso de coros y tonos bajos.</div>
+                <div class="song-fact"><strong>Función:</strong> Ambientación para zonas antiguas y tétricas, reforzando la sensación de misterio y peligro.</div>
+            </div>
+            </div>
+            <div class="song-right">Ambientación tétrica</div>
+        </div>
+
+        <div class="song-card" data-title="Song of Double" data-tags="double,ocarina,mask">
+            <div>
+            <div class="song-title">Song of Double</div>
+            <div class="song-meta"><span class="pill">Compositor: Koji Kondo</span></div>
+            <div class="song-details">
+                <div class="song-fact"><strong>Dato curioso:</strong> Melodía menos conocida fuera del juego, asociada a mecánicas de duplicación/transformación.</div>
+                <div class="song-fact"><strong>Función:</strong> Complementa ciertas misiones y puzzles que requieren replicar efectos o activar mecanismos.</div>
+            </div>
+            </div>
+            <div class="song-right">Misiones / puzzles</div>
+        </div>
+
+        </div>
+    </section>
+    </div>
+
+    <div class="note"> Espero que te haya gustado mucho esta pagina tarde demasiado maestra vicky, minimo un 10 no? ;D</div>
+</div>
+</div>
+
+<script>
+
+(function(){
+const c=document.getElementById('bg-canvas'),x=c.getContext('2d');
+let w=c.width=innerWidth,h=c.height=innerHeight;
+const p=[],N=Math.round((w*h)/120000);
+for(let i=0;i<N;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:0.8+Math.random()*1.8,vx:(Math.random()-0.5)*0.45,vy:(Math.random()-0.5)*0.45,a:0.08+Math.random()*0.5});
+addEventListener('resize',()=>{w=c.width=innerWidth;h=c.height=innerHeight;});
+(function d(){
+    x.clearRect(0,0,w,h);
+    const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,0.45)');g.addColorStop(1,'rgba(0,0,0,0.7)');
+    x.fillStyle=g;x.fillRect(0,0,w,h);
+    p.forEach(e=>{e.x+=e.vx;e.y+=e.vy;if(e.x<0)e.x=w;if(e.x>w)e.x=0;if(e.y<0)e.y=h;if(e.y>h)e.y=0;x.beginPath();x.fillStyle='rgba(255,255,255,'+(e.a*0.8)+')';x.arc(e.x,e.y,e.r,0,Math.PI*2);x.fill();});
+    for(let i=0;i<2;i++){x.beginPath();const A=16+i*10,F=0.002+i*0.0012;for(let X=0;X<w;X+=6){const Y=h*0.82-Math.sin((X*F)+(Date.now()*0.001*(0.3+i*0.2)))*A*(1-i*0.15);if(X===0)x.moveTo(X,Y);else x.lineTo(X,Y);}x.strokeStyle='rgba(255,215,0,'+(0.03+i*0.01)+')';x.stroke();}
+    requestAnimationFrame(d);
+})();
+})();
+
+/* ==== Filtro de búsqueda ==== */
+(function(){
+const q=document.getElementById('q');
+const cards = Array.from(document.querySelectorAll('.song-card'));
+q.addEventListener('input', ()=>{
+    const term = q.value.trim().toLowerCase();
+    cards.forEach(card=>{
+    const title = (card.dataset.title||'').toLowerCase();
+    const tags = (card.dataset.tags||'').toLowerCase();
+    const text = (card.textContent||'').toLowerCase();
+    const match = !term || title.includes(term) || tags.includes(term) || text.includes(term);
+    card.style.display = match ? '' : 'none';
+    });
+});
+})();
+</script>
+</body>
+</html>

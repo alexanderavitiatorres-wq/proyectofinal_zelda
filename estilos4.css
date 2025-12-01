@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+
+  background: radial-gradient(circle at center, #0b0c10 0%, #000000 100%);
+  color: #f5f5f5;
+  overflow-x: hidden;
+  transition: background 1s ease;
+}
+
+header {
+  background: rgba(20, 20, 20, 0.8);
+  backdrop-filter: blur(8px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+}
+
+nav h1 {
+  font-family: 'Cinzel Decorative', cursive;
+  color: var(--color-tema);
+  text-shadow: 20px gold;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: gold;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: lightseagreen;
+  
+}
+
+main {
+  padding-top: 6rem;
+  padding-bottom: 3rem;
+  text-align: center;
+}
+
+main h2 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-tema);
+  text-shadow: 0 0 20px var(--color-sombra);
+}
+
+/* ==============================
+   TARJETAS DE JEFES
+   ============================== */
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  justify-items: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+  overflow: hidden;
+  width: 280px;
+  transition: transform 0.5s, box-shadow 0.5s;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 200, 0.5);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+.card-content {
+  padding: 1rem;
+  text-align: left;
+}
+
+.card-content h3 {
+  font-family: 'Cinzel Decorative', cursive;
+  color: blueviolet;
+  margin-bottom: 0.5rem;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+/* ==============================
+PESTAÑAS / ACORDEONES
+============================== */
+
+.tab-container {
+  margin-top: 1rem;
+}
+
+.tab {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-bottom: 0.3rem;
+}
+
+.tab:hover {
+  background: rgba(0, 255, 200, 0.1);
+}
+
+.tab-content {
+  display: none;
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tab.active + .tab-content {
+  display: block;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: all;
+}
+
+
+.templo-bosque {
+  --color-tema: #00ff88;
+  --color-sombra: rgba(0, 255, 64, 0.514);
+}
+
+.templo-fuego {
+  --color-tema: #ff3c00;
+  --color-sombra: rgba(255, 0, 0, 0.932);
+}
+
+.templo-agua {
+  --color-tema: #00bfff;
+  --color-sombra: rgba(47, 0, 255, 0.4);
+}
+
+.templo-sombra {
+  --color-tema: #9b00ff;
+  --color-sombra: rgba(153, 0, 255, 0.411);
+}
+
+.templo-espiritu {
+  --color-tema: #ffd700;
+  --color-sombra: rgba(255, 215, 0, 0.4);
+}
+
+body[class^="templo-"] {
+  background: radial-gradient(circle at center, #0b0c10 0%, var(--color-sombra) 100%);
+  transition: background 1s ease;
+}
+
+.card[class^="templo-"] {
+  box-shadow: 0 0 20px var(--color-sombra);
+}
+
+.card[class^="templo-"]:hover {
+  box-shadow: 0 0 35px var(--color-sombra);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-tema);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 3rem;
+}
+
+
+.templo-bosque {
+  --color-templo: #3fa76f;
+  --brillo-templo: rgba(63, 167, 111, 0.3);
+}
+
+.templo-fuego {
+  --color-templo: #e14b3f;
+  --brillo-templo: rgba(225, 75, 63, 0.3);
+}
+
+
+.templo-agua {
+  --color-templo: #3f8ee1;
+  --brillo-templo: rgba(63, 142, 225, 0.3);
+}
+
+.templo-sombra {
+  --color-templo: #7b3fe1;
+  --brillo-templo: rgba(123, 63, 225, 0.3);
+}
+
+
+.templo-espiritu {
+  --color-templo: #e1b23f;
+  --brillo-templo: rgba(225, 178, 63, 0.3);
+}
+
+/* === APLICACIÓN DE LOS COLORES EN LAS TARJETAS === */
+.card {
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.8), var(--brillo-templo));
+  border: 2px solid var(--color-templo);
+  box-shadow: 0 0 20px var(--brillo-templo);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 0 35px var(--color-templo);
+}
+
+/* Encabezado y títulos con acento del templo */
+.card-content h3 {
+  color: var(--color-templo);
+  text-shadow: 0 0 8px var(--brillo-templo);
+}
+
+/* Pestañas y textos interactivos */
+.tab {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--color-templo);
+}
+
+.tab:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Fondo general con transición suave */
+body {
+  background: url('imagenes/fuente\ hadas.jpg') center/cover no-repeat fixed;
+  transition: background-image 1s ease-in-out;
+}
+
+/* Cada tarjeta de jefe */
+.boss-card {
+  position: relative;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Animación al pasar el mouse */
+.boss-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+/* Fondo dinámico al pasar el mouse */
+.boss-card[data-templo="bosque"]:hover ~ body {
+  background-image: url('imagenes/fondo-bosque.jpg');
+}
+
+.boss-card[data-templo="fuego"]:hover ~ body {
+  background-image: url('imagenes/fondo-fuego.jpg');
+}
+
+.boss-card[data-templo="agua"]:hover ~ body {
+  background-image: url('imagenes/fondo-agua.jpg');
+}
+
+.boss-card[data-templo="sombra"]:hover ~ body {
+  background-image: url('imagenes/fondo-sombra.jpg');
+}
+
+.boss-card[data-templo="espiritu"]:hover ~ body {
+  background-image: url('imagenes/fuente\ hadas.jpg');
+}
+
+/* ==== Estilo uniforme para las imágenes de jefes ==== */
+.card img {
+  width: 100%;
+  height: 220px; /* puedes ajustar si quieres más alto o más bajo */
+  object-fit: cover; /* mantiene proporciones sin deformar */
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+/* ==== Efecto al pasar el cursor ==== */
+.card:hover img {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+
+/* === Fondos dinámicos de templos === */
+body.templo-bosque {
+  background: url('imagenes/bosques.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.templo-fuego {
+  background: url('imagenes/Fire\ Temple_\ Lava\ Room\ -\ Ocarina\ of\ Time\ 3D.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.templo-agua {
+  background: url('imagenes/Water\ Temple\ -\ Ocarina\ of\ Time\ 3D.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.templo-sombra {
+  background: url('imagenes/sombras.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.templo-espiritu {
+  background: url('imagenes/final.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+body.templo-luz {
+  background: url('imagenes/fuente\ hadas.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+
+body {
+  transition: background 1s ease-in-out;
+}

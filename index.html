@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LEGEND OF ZELDA: OCARINA OF TIME</title>
+    <link rel="stylesheet" href="estiloss.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+</head>
+<body>
+  <audio controls autoplay loop hidden>
+    <source src="143 Woods of Mystery.mp3" type="audio/mpeg">
+
+  </audio>
+<nav class="menu">
+  <ul>
+    
+    <li class="submenu">
+      <a href="#">Zelda ✦</a>
+      <ul class="dropdown">
+        <li><a href="the legend of zelda majora.html">Majoras Mask</a></li>
+        <li><a href="jefes.html">Jefes</a></li>
+          <li><a href="melodiass.html"> melodias zelda-banda sonora</a></li>
+      </ul>
+    </li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#musica">Música</a></li>
+  </ul>
+</nav>
+
+<style>
+.menu {
+  background-color: rgba(0,0,0,0.7);
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 1000;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.menu ul li {
+  position: relative;
+}
+
+.menu ul li a {
+  display: block;
+  padding: 12px 20px;
+  color: snow;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.menu ul li a:hover {
+  background-color: rgba(255,255,255,0.2);
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  text-shadow: 0 0 5px rgba(255,255,255,0.8);
+}
+
+.submenu .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: rgba(0,0,0,0.95);
+  border-radius: 5px;
+  overflow: hidden;
+  min-width: 200px;
+  transform: translateY(-15px) scaleY(0.8);
+  opacity: 0;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+.submenu.active .dropdown {
+  display: block;
+  transform: translateY(0) scaleY(1);
+  opacity: 1;
+}
+
+.dropdown li a {
+  padding: 12px 20px;
+  display: block;
+  color: snow;
+  transition: all 0.3s;
+}
+
+.dropdown li a:hover {
+  background-color: rgba(255,255,255,0.2);
+  box-shadow: 0 0 8px rgba(255,255,255,0.5);
+  text-shadow: 0 0 5px rgba(255,255,255,0.7);
+}
+
+/* Partículas */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* no interfieren con clics */
+  overflow: visible;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #fff, rgba(255,255,255,0));
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) translateX(20px) scale(1);
+    opacity: 0;
+  }
+}
+</style>
+
+
+<script>
+// Manejo del submenu
+const submenu = document.querySelector('.submenu');
+
+submenu.querySelector('a').addEventListener('click', function(e) {
+  e.preventDefault();
+  submenu.classList.toggle('active');
+  if (submenu.classList.contains('active')) {
+    createParticles();
+  }
+});
+
+// Cerrar submenu al hacer clic fuera
+document.addEventListener('click', function(e) {
+  if (!submenu.contains(e.target)) {
+    submenu.classList.remove('active');
+  }
+});
+
+// Crear partículas
+function createParticles() {
+  const container = submenu.querySelector('.particles');
+  for (let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animationDuration = (1 + Math.random() * 1.5) + 's';
+    container.appendChild(p);
+    setTimeout(() => {
+      p.remove();
+    }, 2000);
+  }
+}
+</script>
+
+    <header>
+        <h1>THE LEGEND OF ZELDA: OCARINA OF TIME</h1>
+        <p>Explora la historia, jugabilidad y música de este clásico de Nintendo</p>
+        <a href="#historia" class="btn">Explora el mundo de Hyrule</a>
+    </header>
+
+    <main>
+        <section id="introduccion">
+            <h2>¿Qué es The Legend of Zelda?</h2>
+            <p>The Legend of Zelda, desarrollado por Nintendo y co-desarrollado por Grezzo, es un juego icónico para Nintendo 64. Fue el primer juego 3D de la saga y sentó las bases para futuras entregas como Majora's Mask.</p>
+            <p>El juego se desarrolla en Hyrule, donde Link debe impedir que Ganondorf obtenga la Trifuerza. Para lograrlo, viaja en el tiempo y reúne medallones para restaurar la paz.</p>
+            <p>Ocarina of Time ha sido aclamado críticamente y vendido más de 7,6 millones de copias, siendo considerado uno de los mejores juegos de todos los tiempos.</p>
+        </section>
+
+        <section id="jugabilidad">
+            <h2>Jugabilidad</h2>
+            <p>Ocarina of Time es un juego de acción y aventura con puzzles. El jugador controla a Link desde una perspectiva en tercera persona, utilizando espada, escudo y diversas armas como arco y bombas.</p>
+            <p>Link gana habilidades y objetos al completar mazmorras y misiones secundarias, como obtener la Espada Biggoron o a su yegua Epona. La Ocarina del Tiempo permite resolver rompecabezas, teletransportarse y viajar en el tiempo, alternando entre Link niño y adulto.</p>
+        </section>
+
+        <section id="historia">
+            <h2>Historia</h2>
+            <p>Aproximadamente 10 años antes de los eventos del juego, Hyrule vivió una guerra civil. Una madre herida deja a su hijo al cuidado del Gran Árbol Deku en el Bosque Kokiri. El niño, Link, es elegido para impedir que Ganondorf obtenga la Trifuerza.</p>
+            <p>Link recibe la Espada y Escudo Kokiri, entra en el Árbol Deku para romper la maldición, y obtiene la Piedra Espiritual del Bosque. Luego busca a la princesa Zelda, quien le encomienda la misión de detener a Ganondorf y salvar Hyrule.</p>
+        </section>
+
+        <section id="musica">
+            <h2>Música</h2>
+            <p>Compuesta por Koji Kondo, la música de Ocarina of Time abarca estilos diversos, desde melodías del Bosque Kokiri hasta flamenco en el Valle Gerudo. Las canciones de la Ocarina permiten resolver rompecabezas y viajar en el tiempo.</p>
+            <p>La banda sonora, lanzada en Japón el 18 de diciembre de 1998, contiene 82 pistas y ha influido en todas las posteriores entregas de Zelda.</p>
+        </section>
+
+        <section id="recepcion">
+            <h2>Recepción e Impacto</h2>
+            <p>Ocarina of Time recibió elogios por sus gráficos, música, jugabilidad e historia. Fue el juego más vendido de 1998, logró una puntuación perfecta en varias publicaciones y es considerado uno de los mejores videojuegos de todos los tiempos.</p>
+            <p>Incluso con las reediciones y versiones de la Consola Virtual, sigue siendo altamente valorado por la crítica, manteniendo puntuaciones superiores a 8,5 sobre 10 en la mayoría de sitios especializados.</p>
+        </section>
+
+        
+            <section id="galeria">
+    <h2>Galería de Imágenes</h2>
+    <div class="carousel">
+        <img src="imagenes/download (8).jpg" class="carousel-image" alt="uno">
+        <img src="imagenes/download (9).jpg" class="carousel-image" alt="Imagen 2">
+        <img src="imagenes/OCARINA OF TIME Wallpaper.jpg" class="carousel-image" alt="Imagen 3">
+        <img src="imagenes/(Zeetali 💀 ™)  Temple of Time - Legend of Zelda_ Ocarina of Time.jpg" class="carousel-image" alt="p">
+        <img src="imagenes/Link v Ganondorf.jpg" class="carousel-image" alt="i">
+        <img src="imagenes/objetos.jpg" class="carousel-image" alt="u">
+        <img src="imagenes/Robafuegos ocarina of time.jpg" class="carousel-image" alt="y">
+        
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+        </section>
+    </main>
+
+    <script>
+let currentIndex = 0;
+const images = document.querySelectorAll('.carousel-image');
+
+function showImage(index) {
+    images.forEach((img, i) => {
+        img.classList.toggle('active', i === index);
+    });
+}
+
+document.querySelector('.prev').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showImage(currentIndex);
+});
+
+document.querySelector('.next').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    showImage(currentIndex);
+});
+
+
+showImage(currentIndex);
+</script>
+</body>
+</html>
+
+
+
+
+
